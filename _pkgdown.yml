@@ -1,0 +1,33 @@
+url: https://shuang-jie.github.io/GBDT/
+destination: docs
+
+template:
+  bootstrap: 5
+  bootswatch: flatly
+  bslib:
+    primary: "#1d6267"
+    link-color: "#16565d"
+    body-color: "#22313a"
+
+home:
+  title: GBTree | Generalized Bayes for compositional nodes
+  description: Learn directed trees and forests among paired multivariate compositions in R.
+  sidebar: false
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [github]
+
+articles:
+- title: Get started
+  contents:
+  - articles/quickstart
+
+news:
+  cran_dates: false
+
+reference:
+- title: Fit and summarize a directed forest
+  contents:
+  - gbtree

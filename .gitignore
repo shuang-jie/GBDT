@@ -1,0 +1,14 @@
+.DS_Store
+.Rhistory
+.RData
+.Rproj.user/
+.Rprofile
+.Renviron
+.httr-oauth
+*.o
+*.so
+*.dll
+*.dylib
+*.tar.gz
+*.Rcheck/
+GBTree-run-*/

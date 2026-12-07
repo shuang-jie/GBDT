@@ -1,0 +1,10 @@
+"method","w1","shape","TPR_mean","TPR_sd","FDR_mean","FDR_sd","MCC_mean","MCC_sd"
+"GBDT",0.05,"chain_plus_singleton",0.01,0.061,0.027,0.155,0.011,0.087
+"GBDT",0.05,"star",0.03,0.107,0,0,0.047,0.162
+"GBDT",0.05,"branching",0.027,0.131,0.02,0.141,0.033,0.158
+"GBDT",0.5,"chain_plus_singleton",0.955,0.139,0.009,0.051,0.964,0.126
+"GBDT",0.5,"star",0.997,0.033,0,0,0.998,0.02
+"GBDT",0.5,"branching",0.947,0.175,0,0,0.962,0.136
+"GBDT",0.95,"chain_plus_singleton",1,0,0,0,1,0
+"GBDT",0.95,"star",1,0,0,0,1,0
+"GBDT",0.95,"branching",1,0,0,0,1,0

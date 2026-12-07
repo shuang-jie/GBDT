@@ -1,0 +1,18 @@
+Package: GBTree
+Type: Package
+Title: Generalized Bayes Learning of Directed Forests for Compositions
+Version: 0.1.0
+Authors@R: person("Shuangjie", "Zhang", email = "shuangjie.zhang@austin.utexas.edu", role = c("aut", "cre"))
+Description: Fits local compositional mean models and learns directed
+    forests. Uses stratified mixture importance sampling for ten-fold
+    learning-rate calibration and graph Markov chain Monte Carlo for
+    final full-data inference.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports: Rcpp, stats, utils
+LinkingTo: Rcpp, RcppArmadillo
+SystemRequirements: C++17
+NeedsCompilation: yes
+URL: https://shuang-jie.github.io/GBDT/, https://github.com/shuang-jie/GBDT
+BugReports: https://github.com/shuang-jie/GBDT/issues

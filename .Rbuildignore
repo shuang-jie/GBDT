@@ -1,0 +1,9 @@
+^_pkgdown\.yml$
+^pkgdown$
+^docs$
+^LICENSE\.md$
+^reproduce$
+^vignettes/articles$
+^\.git$
+^\.gitignore$
+^\.Rproj\.user$

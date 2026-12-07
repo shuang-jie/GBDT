@@ -1,0 +1,5 @@
+useDynLib(GBTree, .registration = TRUE)
+importFrom(Rcpp, evalCpp)
+importFrom(stats, setNames)
+importFrom(utils, tail)
+export(gbtree)
