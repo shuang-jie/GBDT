@@ -19,13 +19,18 @@ permissions:
 
 jobs:
   install-and-example:
-    name: GBTree on ${{ matrix.os }}
+    name: GBTree on ${{ matrix.os }} (R ${{ matrix.r }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        include:
+          - {os: windows-latest, r: release}
+          - {os: macos-latest, r: release}
+          - {os: ubuntu-latest, r: release}
+          - {os: ubuntu-22.04, r: "4.1.0"}
+          - {os: macos-15-intel, r: release}
     defaults:
       run:
         shell: Rscript --vanilla {0}
@@ -34,6 +39,8 @@ jobs:
       OMP_NUM_THREADS: "1"
       OMP_THREAD_LIMIT: "1"
       MKL_NUM_THREADS: "1"
+      GBDT_CI_R_VERSION: ${{ matrix.r }}
+      GBDT_CI_RUNNER: ${{ matrix.os }}
 
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -41,11 +48,17 @@ jobs:
           persist-credentials: false
       - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
         with:
-          r-version: release
+          r-version: ${{ matrix.r }}
 
       - name: Install R and C++ dependencies
         run: |
           cat(R.version.string, "|", R.version$platform, "\n")
+          requested <- Sys.getenv("GBDT_CI_R_VERSION")
+          if (requested != "release") stopifnot(getRversion() == requested)
+          if (Sys.getenv("GBDT_CI_RUNNER") == "macos-15-intel") {
+            stopifnot(grepl("^x86_64-apple-", R.version$platform),
+                      identical(unname(Sys.info()[["machine"]]), "x86_64"))
+          }
           lib <- file.path(Sys.getenv("RUNNER_TEMP"), "gbtree-library")
           dir.create(lib, recursive = TRUE, showWarnings = FALSE)
           .libPaths(c(lib, .libPaths()))
