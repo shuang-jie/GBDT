@@ -1,4 +1,4 @@
-# Fit a GBTree forest
+# Fit a GBDT forest
 
 Fit compositional local models, choose the learning rate by ten-fold
 cross-validation with stratified mixture importance sampling, and

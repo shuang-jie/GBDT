@@ -1,4 +1,4 @@
-library(GBTree)
+library(GBDT)
 
 set.seed(17)
 n <- 20L

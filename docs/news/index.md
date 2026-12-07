@@ -1,6 +1,6 @@
 # Changelog
 
-## GBTree 0.1.0
+## GBDT 0.1.0
 
 - Initial research implementation of generalized Bayes learning over
   directed forests of compositional nodes.

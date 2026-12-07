@@ -2,74 +2,74 @@
 # Generator token: 10BE3573-1514-4C36-9D1C-5A225CD40393
 
 EMalgorithm_adaptive_cpp <- function(x, y, caps, eps = 1e-8) {
-    .Call(`_GBTree_EMalgorithm_adaptive_cpp`, x, y, caps, eps)
+    .Call(`_GBDT_EMalgorithm_adaptive_cpp`, x, y, caps, eps)
 }
 
 CDT_contracted_block_summary <- function(S, initial, children) {
-    .Call(`_GBTree_CDT_contracted_block_summary`, S, initial, children)
+    .Call(`_GBDT_CDT_contracted_block_summary`, S, initial, children)
 }
 
 CDT_bruteforce_block_reference <- function(S, initial, children) {
-    .Call(`_GBTree_CDT_bruteforce_block_reference`, S, initial, children)
+    .Call(`_GBDT_CDT_bruteforce_block_reference`, S, initial, children)
 }
 
 CDT_large_block_gibbs_contracted <- function(S, initial, ndraws = 10000L, burnin = 5000L, thin = 5L, seed = 1L, pair_probability = .5, large_probability = .5, five_probability = .5) {
-    .Call(`_GBTree_CDT_large_block_gibbs_contracted`, S, initial, ndraws, burnin, thin, seed, pair_probability, large_probability, five_probability)
+    .Call(`_GBDT_CDT_large_block_gibbs_contracted`, S, initial, ndraws, burnin, thin, seed, pair_probability, large_probability, five_probability)
 }
 
 SMIS_memo_run <- function(folds, quota = 128L, seed = 1L, eps = .001) {
-    .Call(`_GBTree_SMIS_memo_run`, folds, quota, seed, eps)
+    .Call(`_GBDT_SMIS_memo_run`, folds, quota, seed, eps)
 }
 
 GRMH_reference_summary <- function(S) {
-    .Call(`_GBTree_GRMH_reference_summary`, S)
+    .Call(`_GBDT_GRMH_reference_summary`, S)
 }
 
 GRMH_proposal_logq <- function(S, parents, uniform_mix = .001) {
-    .Call(`_GBTree_GRMH_proposal_logq`, S, parents, uniform_mix)
+    .Call(`_GBDT_GRMH_proposal_logq`, S, parents, uniform_mix)
 }
 
 GRMH_uniform_forest <- function(p) {
-    .Call(`_GBTree_GRMH_uniform_forest`, p)
+    .Call(`_GBDT_GRMH_uniform_forest`, p)
 }
 
 GRMH_log_acceptance <- function(S, current, proposed, uniform_mix = .001) {
-    .Call(`_GBTree_GRMH_log_acceptance`, S, current, proposed, uniform_mix)
+    .Call(`_GBDT_GRMH_log_acceptance`, S, current, proposed, uniform_mix)
 }
 
 CDT_global_refresh_mh_v1 <- function(S, initial, ndraws = 10000L, burnin = 5000L, thin = 5L, seed = 1L, pair_probability = .5, large_probability = .5, five_probability = .5, refresh_interval = 20L, uniform_mix = .001) {
-    .Call(`_GBTree_CDT_global_refresh_mh_v1`, S, initial, ndraws, burnin, thin, seed, pair_probability, large_probability, five_probability, refresh_interval, uniform_mix)
+    .Call(`_GBDT_CDT_global_refresh_mh_v1`, S, initial, ndraws, burnin, thin, seed, pair_probability, large_probability, five_probability, refresh_interval, uniform_mix)
 }
 
 SMIS_pack <- function(z) {
-    .Call(`_GBTree_SMIS_pack`, z)
+    .Call(`_GBDT_SMIS_pack`, z)
 }
 
 SMIS_run <- function(folds, quota = 128L, seed = 1L, eps = .001) {
-    .Call(`_GBTree_SMIS_run`, folds, quota, seed, eps)
+    .Call(`_GBDT_SMIS_run`, folds, quota, seed, eps)
 }
 
 gbtree_full_native <- function(S, initial, ndraws, burnin, thin, seed, pair_probability, large_probability, five_probability) {
-    .Call(`_GBTree_gbtree_full_native`, S, initial, ndraws, burnin, thin, seed, pair_probability, large_probability, five_probability)
+    .Call(`_GBDT_gbtree_full_native`, S, initial, ndraws, burnin, thin, seed, pair_probability, large_probability, five_probability)
 }
 
 pf_sample <- function(S, quota, seed) {
-    .Call(`_GBTree_pf_sample`, S, quota, seed)
+    .Call(`_GBDT_pf_sample`, S, quota, seed)
 }
 
 pf_density_audit <- function(S, G, Q) {
-    .Call(`_GBTree_pf_density_audit`, S, G, Q)
+    .Call(`_GBDT_pf_density_audit`, S, G, Q)
 }
 
 pf_logq <- function(S, G) {
-    .Call(`_GBTree_pf_logq`, S, G)
+    .Call(`_GBDT_pf_logq`, S, G)
 }
 
 endpoint_compact <- function(folds, quota, seed, eps = .001) {
-    .Call(`_GBTree_endpoint_compact`, folds, quota, seed, eps)
+    .Call(`_GBDT_endpoint_compact`, folds, quota, seed, eps)
 }
 
 endpoint_density_audit <- function(folds, G, Q, eps = .001) {
-    .Call(`_GBTree_endpoint_density_audit`, folds, G, Q, eps)
+    .Call(`_GBDT_endpoint_density_audit`, folds, G, Q, eps)
 }
 

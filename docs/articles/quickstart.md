@@ -1,6 +1,6 @@
-# Get started with GBTree
+# Get started with GBDT
 
-GBTree takes a list of paired compositional matrices and estimates a
+GBDT takes a list of paired compositional matrices and estimates a
 distribution over directed trees or forests. Rows represent
 observations, columns are components, and each matrix is a node. Match
 observations across nodes before fitting. The matrices may have
@@ -13,7 +13,7 @@ demonstrate the interface, not to recommend calibration settings for a
 study.
 
 ``` r
-library(GBTree)
+library(GBDT)
 
 N <- 20L
 v <- seq(0.1, 0.9, length.out = N)
@@ -28,7 +28,7 @@ fit <- gbtree(
   fold_id = fold_id,
   seed = 17L,
   alpha_grid = c(0.5, 1),
-  work_dir = tempfile("GBTree-example-")
+  work_dir = tempfile("GBDT-example-")
 )
 ```
 
@@ -61,5 +61,5 @@ the arguments and computation settings.
 The same example is provided as a runnable script in the package:
 
 ``` r
-source(system.file("examples", "quickstart.R", package = "GBTree"))
+source(system.file("examples", "quickstart.R", package = "GBDT"))
 ```

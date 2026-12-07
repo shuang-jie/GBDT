@@ -10,7 +10,7 @@ template:
     body-color: "#22313a"
 
 home:
-  title: GBTree | Generalized Bayes for compositional nodes
+  title: GBDT | Generalized Bayes for compositional nodes
   description: Learn directed trees and forests among paired multivariate compositions in R.
   sidebar: false
 

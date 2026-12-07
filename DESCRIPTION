@@ -1,4 +1,4 @@
-Package: GBTree
+Package: GBDT
 Type: Package
 Title: Generalized Bayes Learning of Directed Forests for Compositions
 Version: 0.1.0

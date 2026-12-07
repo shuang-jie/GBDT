@@ -1,4 +1,4 @@
-name: GBTree platform checks
+name: GBDT platform checks
 
 on:
   workflow_dispatch:
@@ -19,7 +19,7 @@ permissions:
 
 jobs:
   install-and-example:
-    name: GBTree on ${{ matrix.os }} (R ${{ matrix.r }})
+    name: GBDT on ${{ matrix.os }} (R ${{ matrix.r }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     strategy:
@@ -69,7 +69,7 @@ jobs:
             cat(pkg, as.character(packageVersion(pkg)), "\n")
           }
 
-      - name: Build and install GBTree from source
+      - name: Build and install GBDT from source
         run: |
           root <- normalizePath(Sys.getenv("GITHUB_WORKSPACE"), winslash = "/", mustWork = TRUE)
           lib <- normalizePath(file.path(Sys.getenv("RUNNER_TEMP"), "gbtree-library"),
@@ -81,21 +81,21 @@ jobs:
           setwd(stage)
           status <- system2(r, c("CMD", "build", "--no-build-vignettes", "--no-manual", shQuote(root)))
           if (status != 0L) stop("R CMD build failed with status ", status)
-          archive <- list.files(".", pattern = "^GBTree_.*[.]tar[.]gz$")
+          archive <- list.files(".", pattern = "^GBDT_.*[.]tar[.]gz$")
           stopifnot(length(archive) == 1L)
           status <- system2(r, c("CMD", "INSTALL", "--preclean", shQuote(paste0("--library=", lib)), archive))
           if (status != 0L) stop("R CMD INSTALL failed with status ", status)
           .libPaths(c(lib, .libPaths()))
-          stopifnot(requireNamespace("GBTree", quietly = TRUE, lib.loc = lib))
-          stopifnot(is.function(getExportedValue("GBTree", "gbtree")))
-          cat("PASS: installed and loaded GBTree", as.character(packageVersion("GBTree")), "\n")
+          stopifnot(requireNamespace("GBDT", quietly = TRUE, lib.loc = lib))
+          stopifnot(is.function(getExportedValue("GBDT", "gbtree")))
+          cat("PASS: installed and loaded GBDT", as.character(packageVersion("GBDT")), "\n")
 
       - name: Run the installed two-node quick-start example
         run: |
           lib <- normalizePath(file.path(Sys.getenv("RUNNER_TEMP"), "gbtree-library"),
                                winslash = "/", mustWork = TRUE)
           .libPaths(c(lib, .libPaths()))
-          example <- system.file("examples", "quickstart.R", package = "GBTree",
+          example <- system.file("examples", "quickstart.R", package = "GBDT",
                                  lib.loc = lib, mustWork = TRUE)
           e <- new.env(parent = globalenv())
           source(example, local = e)
@@ -112,6 +112,6 @@ jobs:
                     file.exists(file.path(fit$work_dir, "result.rds")))
           if (!isTRUE(fit$numerical_ok)) {
             print(fit$numerical_errors)
-            stop("GBTree numerical checks failed")
+            stop("GBDT numerical checks failed")
           }
           cat("PASS: installed quick-start example and numerical checks\n")

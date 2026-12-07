@@ -1,6 +1,6 @@
 \name{gbtree}
 \alias{gbtree}
-\title{Fit a GBTree forest}
+\title{Fit a GBDT forest}
 \description{Fit compositional local models, choose the learning rate by
 ten-fold cross-validation with stratified mixture importance sampling,
 and summarize the full-data forest distribution with graph MCMC.}

@@ -1,4 +1,4 @@
-# Simulation 1 reviewer instructions
+# Simulation 1 user instructions
 
 These materials verify GBDT only. Simulation 1 has 900 saved synthetic
 datasets, with six nodes, 100 observations per
@@ -26,13 +26,14 @@ To verify the included files on macOS, run
 `(cd reproduce/sim1 && shasum -a 256 -c SHA256SUMS)`.
 
 These are checks of archived outputs, not reruns of the original fits. The
-900 full input datasets are archived separately. This compact reviewer folder
+900 full input datasets are archived separately. This compact folder
 contains one worked input dataset and GBDT's per-case metrics. It does not
 provide an end-to-end rerun of the full simulation.
 
 ## Optional package run on the same dataset
 
-Install GBTree from the reviewed release tag once the repository is public.
+Install GBDT from the release corresponding to this guide. For version 0.1.0,
+use `remotes::install_github("shuang-jie/GBDT@v0.1.0")` in R.
 On a machine with R, the package dependencies, and a C++17 toolchain, run:
 
 ```sh

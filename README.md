@@ -1,21 +1,22 @@
-# GBTree
+# GBDT
 
 **Generalized Bayes learning of directed trees for multivariate compositional data**
 
-GBTree is an R package for learning directional predictive relationships among paired compositions. Each node is an entire composition, such as a microbial community at one site. Nodes may have different numbers of components, and observed zeros need not be replaced.
+GBDT is an R package for learning directional predictive relationships among paired compositions. Each node is an entire composition, such as a microbial community at one site. Nodes may have different numbers of components, and observed zeros need not be replaced.
 
 The package fits candidate mean models using Kullback–Leibler loss. It selects the learning rate by ten-fold cross-validation with stratified mixture importance sampling, then uses Markov chain Monte Carlo to summarize the final full-data distribution over graphs. An edge describes a fitted predictive relationship, not an intervention or causal direction.
 
 ## Installation
 
-After the package is released, install from the `GBDT` GitHub repository. The installed R package is named `GBTree`.
+Install GBDT from GitHub, then load it in R:
 
 ~~~r
 install.packages("remotes")
 remotes::install_github("shuang-jie/GBDT")
+library(GBDT)
 ~~~
 
-GBTree requires R 4.1 or newer and a C++17 toolchain for building from source.
+GBDT requires R 4.1 or newer and a C++17 toolchain for building from source.
 
 ## Start with paired compositions
 
@@ -23,9 +24,11 @@ Pass a list of matrices to `gbtree()`. Each matrix represents one node. Its rows
 
 The [quick start](articles/quickstart.html) uses two synthetic nodes and a deliberately small learning-rate grid to demonstrate the interface. It does not use participant data or reproduce a manuscript simulation.
 
+The [Simulation 1 user instructions](https://github.com/shuang-jie/GBDT/blob/main/reproduce/sim1/README.md) explain how to verify the saved GBDT results without refitting the simulation.
+
 ## License
 
-GBTree is released under the [MIT License](https://github.com/shuang-jie/GBDT/blob/main/LICENSE.md). Copyright (c) 2026 Shuangjie Zhang.
+GBDT is released under the [MIT License](https://github.com/shuang-jie/GBDT/blob/main/LICENSE.md). Copyright (c) 2026 Shuangjie Zhang.
 
 ## Citation
 

@@ -1,4 +1,4 @@
-library(GBTree)
+library(GBDT)
 
 N <- 20L
 v <- seq(0.1, 0.9, length.out = N)
@@ -13,7 +13,7 @@ fit <- gbtree(
     fold_id = fold_id,
     seed = 17L,
     alpha_grid = c(0.5, 1),
-    work_dir = tempfile("GBTree-example-")
+    work_dir = tempfile("GBDT-example-")
 )
 
 print(fit$selected_alpha)

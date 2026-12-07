@@ -14,7 +14,7 @@ Rcpp::Rostream<false>& Rcpp::Rcerr = Rcpp::Rcpp_cerr_get();
 
 // EMalgorithm_adaptive_cpp
 List EMalgorithm_adaptive_cpp(const List& x, const mat& y, IntegerVector caps, double eps);
-RcppExport SEXP _GBTree_EMalgorithm_adaptive_cpp(SEXP xSEXP, SEXP ySEXP, SEXP capsSEXP, SEXP epsSEXP) {
+RcppExport SEXP _GBDT_EMalgorithm_adaptive_cpp(SEXP xSEXP, SEXP ySEXP, SEXP capsSEXP, SEXP epsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -28,7 +28,7 @@ END_RCPP
 }
 // CDT_contracted_block_summary
 List CDT_contracted_block_summary(NumericMatrix S, IntegerVector initial, IntegerVector children);
-RcppExport SEXP _GBTree_CDT_contracted_block_summary(SEXP SSEXP, SEXP initialSEXP, SEXP childrenSEXP) {
+RcppExport SEXP _GBDT_CDT_contracted_block_summary(SEXP SSEXP, SEXP initialSEXP, SEXP childrenSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -41,7 +41,7 @@ END_RCPP
 }
 // CDT_bruteforce_block_reference
 List CDT_bruteforce_block_reference(NumericMatrix S, IntegerVector initial, IntegerVector children);
-RcppExport SEXP _GBTree_CDT_bruteforce_block_reference(SEXP SSEXP, SEXP initialSEXP, SEXP childrenSEXP) {
+RcppExport SEXP _GBDT_CDT_bruteforce_block_reference(SEXP SSEXP, SEXP initialSEXP, SEXP childrenSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -54,7 +54,7 @@ END_RCPP
 }
 // CDT_large_block_gibbs_contracted
 List CDT_large_block_gibbs_contracted(NumericMatrix S, IntegerVector initial, int ndraws, int burnin, int thin, int seed, double pair_probability, double large_probability, double five_probability);
-RcppExport SEXP _GBTree_CDT_large_block_gibbs_contracted(SEXP SSEXP, SEXP initialSEXP, SEXP ndrawsSEXP, SEXP burninSEXP, SEXP thinSEXP, SEXP seedSEXP, SEXP pair_probabilitySEXP, SEXP large_probabilitySEXP, SEXP five_probabilitySEXP) {
+RcppExport SEXP _GBDT_CDT_large_block_gibbs_contracted(SEXP SSEXP, SEXP initialSEXP, SEXP ndrawsSEXP, SEXP burninSEXP, SEXP thinSEXP, SEXP seedSEXP, SEXP pair_probabilitySEXP, SEXP large_probabilitySEXP, SEXP five_probabilitySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -73,7 +73,7 @@ END_RCPP
 }
 // SMIS_memo_run
 List SMIS_memo_run(List folds, int quota, int seed, double eps);
-RcppExport SEXP _GBTree_SMIS_memo_run(SEXP foldsSEXP, SEXP quotaSEXP, SEXP seedSEXP, SEXP epsSEXP) {
+RcppExport SEXP _GBDT_SMIS_memo_run(SEXP foldsSEXP, SEXP quotaSEXP, SEXP seedSEXP, SEXP epsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -87,7 +87,7 @@ END_RCPP
 }
 // GRMH_reference_summary
 List GRMH_reference_summary(NumericMatrix S);
-RcppExport SEXP _GBTree_GRMH_reference_summary(SEXP SSEXP) {
+RcppExport SEXP _GBDT_GRMH_reference_summary(SEXP SSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -98,7 +98,7 @@ END_RCPP
 }
 // GRMH_proposal_logq
 double GRMH_proposal_logq(NumericMatrix S, IntegerVector parents, double uniform_mix);
-RcppExport SEXP _GBTree_GRMH_proposal_logq(SEXP SSEXP, SEXP parentsSEXP, SEXP uniform_mixSEXP) {
+RcppExport SEXP _GBDT_GRMH_proposal_logq(SEXP SSEXP, SEXP parentsSEXP, SEXP uniform_mixSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -111,7 +111,7 @@ END_RCPP
 }
 // GRMH_uniform_forest
 IntegerVector GRMH_uniform_forest(int p);
-RcppExport SEXP _GBTree_GRMH_uniform_forest(SEXP pSEXP) {
+RcppExport SEXP _GBDT_GRMH_uniform_forest(SEXP pSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -122,7 +122,7 @@ END_RCPP
 }
 // GRMH_log_acceptance
 double GRMH_log_acceptance(NumericMatrix S, IntegerVector current, IntegerVector proposed, double uniform_mix);
-RcppExport SEXP _GBTree_GRMH_log_acceptance(SEXP SSEXP, SEXP currentSEXP, SEXP proposedSEXP, SEXP uniform_mixSEXP) {
+RcppExport SEXP _GBDT_GRMH_log_acceptance(SEXP SSEXP, SEXP currentSEXP, SEXP proposedSEXP, SEXP uniform_mixSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -136,7 +136,7 @@ END_RCPP
 }
 // CDT_global_refresh_mh_v1
 List CDT_global_refresh_mh_v1(NumericMatrix S, IntegerVector initial, int ndraws, int burnin, int thin, int seed, double pair_probability, double large_probability, double five_probability, int refresh_interval, double uniform_mix);
-RcppExport SEXP _GBTree_CDT_global_refresh_mh_v1(SEXP SSEXP, SEXP initialSEXP, SEXP ndrawsSEXP, SEXP burninSEXP, SEXP thinSEXP, SEXP seedSEXP, SEXP pair_probabilitySEXP, SEXP large_probabilitySEXP, SEXP five_probabilitySEXP, SEXP refresh_intervalSEXP, SEXP uniform_mixSEXP) {
+RcppExport SEXP _GBDT_CDT_global_refresh_mh_v1(SEXP SSEXP, SEXP initialSEXP, SEXP ndrawsSEXP, SEXP burninSEXP, SEXP thinSEXP, SEXP seedSEXP, SEXP pair_probabilitySEXP, SEXP large_probabilitySEXP, SEXP five_probabilitySEXP, SEXP refresh_intervalSEXP, SEXP uniform_mixSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -157,7 +157,7 @@ END_RCPP
 }
 // SMIS_pack
 List SMIS_pack(List z);
-RcppExport SEXP _GBTree_SMIS_pack(SEXP zSEXP) {
+RcppExport SEXP _GBDT_SMIS_pack(SEXP zSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -168,7 +168,7 @@ END_RCPP
 }
 // SMIS_run
 List SMIS_run(List folds, int quota, int seed, double eps);
-RcppExport SEXP _GBTree_SMIS_run(SEXP foldsSEXP, SEXP quotaSEXP, SEXP seedSEXP, SEXP epsSEXP) {
+RcppExport SEXP _GBDT_SMIS_run(SEXP foldsSEXP, SEXP quotaSEXP, SEXP seedSEXP, SEXP epsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -182,7 +182,7 @@ END_RCPP
 }
 // gbtree_full_native
 Rcpp::List gbtree_full_native(Rcpp::NumericMatrix S, Rcpp::IntegerVector initial, int ndraws, int burnin, int thin, int seed, double pair_probability, double large_probability, double five_probability);
-RcppExport SEXP _GBTree_gbtree_full_native(SEXP SSEXP, SEXP initialSEXP, SEXP ndrawsSEXP, SEXP burninSEXP, SEXP thinSEXP, SEXP seedSEXP, SEXP pair_probabilitySEXP, SEXP large_probabilitySEXP, SEXP five_probabilitySEXP) {
+RcppExport SEXP _GBDT_gbtree_full_native(SEXP SSEXP, SEXP initialSEXP, SEXP ndrawsSEXP, SEXP burninSEXP, SEXP thinSEXP, SEXP seedSEXP, SEXP pair_probabilitySEXP, SEXP large_probabilitySEXP, SEXP five_probabilitySEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -201,7 +201,7 @@ END_RCPP
 }
 // pf_sample
 List pf_sample(List S, int quota, int seed);
-RcppExport SEXP _GBTree_pf_sample(SEXP SSEXP, SEXP quotaSEXP, SEXP seedSEXP) {
+RcppExport SEXP _GBDT_pf_sample(SEXP SSEXP, SEXP quotaSEXP, SEXP seedSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -214,7 +214,7 @@ END_RCPP
 }
 // pf_density_audit
 List pf_density_audit(List S, IntegerMatrix G, NumericMatrix Q);
-RcppExport SEXP _GBTree_pf_density_audit(SEXP SSEXP, SEXP GSEXP, SEXP QSEXP) {
+RcppExport SEXP _GBDT_pf_density_audit(SEXP SSEXP, SEXP GSEXP, SEXP QSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -227,7 +227,7 @@ END_RCPP
 }
 // pf_logq
 NumericMatrix pf_logq(List S, IntegerMatrix G);
-RcppExport SEXP _GBTree_pf_logq(SEXP SSEXP, SEXP GSEXP) {
+RcppExport SEXP _GBDT_pf_logq(SEXP SSEXP, SEXP GSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -239,7 +239,7 @@ END_RCPP
 }
 // endpoint_compact
 List endpoint_compact(List folds, int quota, int seed, double eps);
-RcppExport SEXP _GBTree_endpoint_compact(SEXP foldsSEXP, SEXP quotaSEXP, SEXP seedSEXP, SEXP epsSEXP) {
+RcppExport SEXP _GBDT_endpoint_compact(SEXP foldsSEXP, SEXP quotaSEXP, SEXP seedSEXP, SEXP epsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -253,7 +253,7 @@ END_RCPP
 }
 // endpoint_density_audit
 List endpoint_density_audit(List folds, IntegerMatrix G, NumericMatrix Q, double eps);
-RcppExport SEXP _GBTree_endpoint_density_audit(SEXP foldsSEXP, SEXP GSEXP, SEXP QSEXP, SEXP epsSEXP) {
+RcppExport SEXP _GBDT_endpoint_density_audit(SEXP foldsSEXP, SEXP GSEXP, SEXP QSEXP, SEXP epsSEXP) {
 BEGIN_RCPP
     Rcpp::RObject rcpp_result_gen;
     Rcpp::RNGScope rcpp_rngScope_gen;
@@ -267,28 +267,28 @@ END_RCPP
 }
 
 static const R_CallMethodDef CallEntries[] = {
-    {"_GBTree_EMalgorithm_adaptive_cpp", (DL_FUNC) &_GBTree_EMalgorithm_adaptive_cpp, 4},
-    {"_GBTree_CDT_contracted_block_summary", (DL_FUNC) &_GBTree_CDT_contracted_block_summary, 3},
-    {"_GBTree_CDT_bruteforce_block_reference", (DL_FUNC) &_GBTree_CDT_bruteforce_block_reference, 3},
-    {"_GBTree_CDT_large_block_gibbs_contracted", (DL_FUNC) &_GBTree_CDT_large_block_gibbs_contracted, 9},
-    {"_GBTree_SMIS_memo_run", (DL_FUNC) &_GBTree_SMIS_memo_run, 4},
-    {"_GBTree_GRMH_reference_summary", (DL_FUNC) &_GBTree_GRMH_reference_summary, 1},
-    {"_GBTree_GRMH_proposal_logq", (DL_FUNC) &_GBTree_GRMH_proposal_logq, 3},
-    {"_GBTree_GRMH_uniform_forest", (DL_FUNC) &_GBTree_GRMH_uniform_forest, 1},
-    {"_GBTree_GRMH_log_acceptance", (DL_FUNC) &_GBTree_GRMH_log_acceptance, 4},
-    {"_GBTree_CDT_global_refresh_mh_v1", (DL_FUNC) &_GBTree_CDT_global_refresh_mh_v1, 11},
-    {"_GBTree_SMIS_pack", (DL_FUNC) &_GBTree_SMIS_pack, 1},
-    {"_GBTree_SMIS_run", (DL_FUNC) &_GBTree_SMIS_run, 4},
-    {"_GBTree_gbtree_full_native", (DL_FUNC) &_GBTree_gbtree_full_native, 9},
-    {"_GBTree_pf_sample", (DL_FUNC) &_GBTree_pf_sample, 3},
-    {"_GBTree_pf_density_audit", (DL_FUNC) &_GBTree_pf_density_audit, 3},
-    {"_GBTree_pf_logq", (DL_FUNC) &_GBTree_pf_logq, 2},
-    {"_GBTree_endpoint_compact", (DL_FUNC) &_GBTree_endpoint_compact, 4},
-    {"_GBTree_endpoint_density_audit", (DL_FUNC) &_GBTree_endpoint_density_audit, 4},
+    {"_GBDT_EMalgorithm_adaptive_cpp", (DL_FUNC) &_GBDT_EMalgorithm_adaptive_cpp, 4},
+    {"_GBDT_CDT_contracted_block_summary", (DL_FUNC) &_GBDT_CDT_contracted_block_summary, 3},
+    {"_GBDT_CDT_bruteforce_block_reference", (DL_FUNC) &_GBDT_CDT_bruteforce_block_reference, 3},
+    {"_GBDT_CDT_large_block_gibbs_contracted", (DL_FUNC) &_GBDT_CDT_large_block_gibbs_contracted, 9},
+    {"_GBDT_SMIS_memo_run", (DL_FUNC) &_GBDT_SMIS_memo_run, 4},
+    {"_GBDT_GRMH_reference_summary", (DL_FUNC) &_GBDT_GRMH_reference_summary, 1},
+    {"_GBDT_GRMH_proposal_logq", (DL_FUNC) &_GBDT_GRMH_proposal_logq, 3},
+    {"_GBDT_GRMH_uniform_forest", (DL_FUNC) &_GBDT_GRMH_uniform_forest, 1},
+    {"_GBDT_GRMH_log_acceptance", (DL_FUNC) &_GBDT_GRMH_log_acceptance, 4},
+    {"_GBDT_CDT_global_refresh_mh_v1", (DL_FUNC) &_GBDT_CDT_global_refresh_mh_v1, 11},
+    {"_GBDT_SMIS_pack", (DL_FUNC) &_GBDT_SMIS_pack, 1},
+    {"_GBDT_SMIS_run", (DL_FUNC) &_GBDT_SMIS_run, 4},
+    {"_GBDT_gbtree_full_native", (DL_FUNC) &_GBDT_gbtree_full_native, 9},
+    {"_GBDT_pf_sample", (DL_FUNC) &_GBDT_pf_sample, 3},
+    {"_GBDT_pf_density_audit", (DL_FUNC) &_GBDT_pf_density_audit, 3},
+    {"_GBDT_pf_logq", (DL_FUNC) &_GBDT_pf_logq, 2},
+    {"_GBDT_endpoint_compact", (DL_FUNC) &_GBDT_endpoint_compact, 4},
+    {"_GBDT_endpoint_density_audit", (DL_FUNC) &_GBDT_endpoint_density_audit, 4},
     {NULL, NULL, 0}
 };
 
-RcppExport void R_init_GBTree(DllInfo *dll) {
+RcppExport void R_init_GBDT(DllInfo *dll) {
     R_registerRoutines(dll, NULL, CallEntries, NULL, NULL);
     R_useDynamicSymbols(dll, FALSE);
 }
