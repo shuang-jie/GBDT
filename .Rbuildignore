@@ -5,5 +5,6 @@
 ^reproduce$
 ^vignettes/articles$
 ^\.git$
+^\.github$
 ^\.gitignore$
 ^\.Rproj\.user$

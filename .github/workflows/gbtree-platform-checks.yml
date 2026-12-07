@@ -1,0 +1,104 @@
+name: GBTree platform checks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/gbtree-platform-checks.yml"
+      - ".Rbuildignore"
+      - "DESCRIPTION"
+      - "NAMESPACE"
+      - "R/**"
+      - "src/**"
+      - "inst/**"
+      - "man/**"
+
+permissions:
+  contents: read
+
+jobs:
+  install-and-example:
+    name: GBTree on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    defaults:
+      run:
+        shell: Rscript --vanilla {0}
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      OMP_THREAD_LIMIT: "1"
+      MKL_NUM_THREADS: "1"
+
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
+        with:
+          r-version: release
+
+      - name: Install R and C++ dependencies
+        run: |
+          cat(R.version.string, "|", R.version$platform, "\n")
+          lib <- file.path(Sys.getenv("RUNNER_TEMP"), "gbtree-library")
+          dir.create(lib, recursive = TRUE, showWarnings = FALSE)
+          .libPaths(c(lib, .libPaths()))
+          install.packages(c("Rcpp", "RcppArmadillo"), lib = lib,
+                           repos = "https://cloud.r-project.org")
+          for (pkg in c("Rcpp", "RcppArmadillo")) {
+            stopifnot(requireNamespace(pkg, quietly = TRUE))
+            cat(pkg, as.character(packageVersion(pkg)), "\n")
+          }
+
+      - name: Build and install GBTree from source
+        run: |
+          root <- normalizePath(Sys.getenv("GITHUB_WORKSPACE"), winslash = "/", mustWork = TRUE)
+          lib <- normalizePath(file.path(Sys.getenv("RUNNER_TEMP"), "gbtree-library"),
+                               winslash = "/", mustWork = TRUE)
+          Sys.setenv(R_LIBS_USER = lib)
+          r <- file.path(R.home("bin"), if (.Platform$OS.type == "windows") "R.exe" else "R")
+          stage <- tempfile("gbtree-build-")
+          dir.create(stage)
+          setwd(stage)
+          status <- system2(r, c("CMD", "build", "--no-build-vignettes", "--no-manual", shQuote(root)))
+          if (status != 0L) stop("R CMD build failed with status ", status)
+          archive <- list.files(".", pattern = "^GBTree_.*[.]tar[.]gz$")
+          stopifnot(length(archive) == 1L)
+          status <- system2(r, c("CMD", "INSTALL", "--preclean", shQuote(paste0("--library=", lib)), archive))
+          if (status != 0L) stop("R CMD INSTALL failed with status ", status)
+          .libPaths(c(lib, .libPaths()))
+          stopifnot(requireNamespace("GBTree", quietly = TRUE, lib.loc = lib))
+          stopifnot(is.function(getExportedValue("GBTree", "gbtree")))
+          cat("PASS: installed and loaded GBTree", as.character(packageVersion("GBTree")), "\n")
+
+      - name: Run the installed two-node quick-start example
+        run: |
+          lib <- normalizePath(file.path(Sys.getenv("RUNNER_TEMP"), "gbtree-library"),
+                               winslash = "/", mustWork = TRUE)
+          .libPaths(c(lib, .libPaths()))
+          example <- system.file("examples", "quickstart.R", package = "GBTree",
+                                 lib.loc = lib, mustWork = TRUE)
+          e <- new.env(parent = globalenv())
+          source(example, local = e)
+          fit <- e$fit
+          stopifnot(length(e$node_data) == 2L, all(vapply(e$node_data, nrow, integer(1)) == 20L),
+                    identical(fit$fold_id, e$fold_id),
+                    identical(fit$curve$alpha, c(0.5, 1)),
+                    all(is.finite(fit$curve$summed_oos_KL)),
+                    fit$selected_alpha == fit$curve$alpha[which.min(fit$curve$summed_oos_KL)],
+                    identical(dim(fit$posterior_mean_T), c(2L, 2L)),
+                    all(is.finite(fit$posterior_mean_T)),
+                    all(fit$posterior_mean_T >= -1e-10 & fit$posterior_mean_T <= 1 + 1e-10),
+                    max(abs(fit$root_probability - (1 - colSums(fit$posterior_mean_T)))) < 1e-10,
+                    file.exists(file.path(fit$work_dir, "result.rds")))
+          if (!isTRUE(fit$numerical_ok)) {
+            print(fit$numerical_errors)
+            stop("GBTree numerical checks failed")
+          }
+          cat("PASS: installed quick-start example and numerical checks\n")
